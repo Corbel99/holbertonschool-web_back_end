@@ -2,7 +2,6 @@
 -- after adding a new order
 
 -- After each new order, subtract the ordered number from the item's quantity
-
 CREATE TRIGGER decreases_quantity
 AFTER INSERT ON orders
 FOR EACH ROW
