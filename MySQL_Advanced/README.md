@@ -30,6 +30,7 @@ cat 0-uniq_users.sql | mysql -uroot -p holberton
 | # | Task | File | Description |
 |---|------|------|-------------|
 | 0 | We are all unique! | `0-uniq_users.sql` | Creates a `users` table with a unique, non-null `email` |
+| 1 | In and not out | `1-country_users.sql` | Creates a `users` table with a `country` enumeration (US, CO, TN) |
 
 ## Author
 
