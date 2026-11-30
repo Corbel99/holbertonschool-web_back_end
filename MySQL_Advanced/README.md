@@ -34,6 +34,7 @@ cat 0-uniq_users.sql | mysql -uroot -p holberton
 | 2 | Best band ever! | `2-fans.sql` | Ranks band origins by total number of fans |
 | 3 | Old school band | `3-glam_rock.sql` | Lists Glam rock bands ranked by lifespan up to 2024 |
 | 4 | Buy buy buy | `4-store.sql` | Trigger that decreases an item's quantity after a new order |
+| 5 | Email validation to sent | `5-valid_email.sql` | Trigger that resets `valid_email` when the email changes |
 
 ## Author
 
