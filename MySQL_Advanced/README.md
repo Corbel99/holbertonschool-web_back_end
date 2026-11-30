@@ -31,6 +31,7 @@ cat 0-uniq_users.sql | mysql -uroot -p holberton
 |---|------|------|-------------|
 | 0 | We are all unique! | `0-uniq_users.sql` | Creates a `users` table with a unique, non-null `email` |
 | 1 | In and not out | `1-country_users.sql` | Creates a `users` table with a `country` enumeration (US, CO, TN) |
+| 2 | Best band ever! | `2-fans.sql` | Ranks band origins by total number of fans |
 
 ## Author
 
