@@ -3,6 +3,9 @@
 
 import asyncio
 import time
+from typing import List
+import random
+from typing import AsyncGenerator
 
 
 async def download_movie(name: str, delay: int) -> str:
@@ -61,6 +64,23 @@ async def main() -> None:
     print(f"Durée totale : {time.time() - start_time:.2f} secondes")
 
 
+async def stream_data(file_name: str) -> AsyncGenerator[float, None]:
+    print(f"début du streaming de {file_name}")
+    for i in range(1,5):
+        await asyncio.sleep(0.5)
+        chunk_size = random.uniform(0.1, 0.5)
+        print(f" Morceau {i} reçu")
+        yield chunk_size
+
+async def main_comprension() -> None:
+    print("Lancement de la lecture")
+    chunks: List[float] = [chunk async for chunk in stream_data("Scene d'Intro")]
+    print(f"Streaming terminé, voici la taille de chaque morceaux:")
+    print([round(c,2) for c in chunks])
+
+
+
+
 if __name__ == "__main__":
     # Démarrer la boucle événementielle
-    asyncio.run(main())
+    asyncio.run(main_comprension())

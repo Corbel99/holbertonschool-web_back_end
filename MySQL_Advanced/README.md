@@ -1,0 +1,36 @@
+# MySQL advanced
+
+Holberton School project on advanced MySQL features: constraints, indexes,
+stored procedures and functions, views and triggers.
+
+## Learning objectives
+
+- How to create tables with constraints
+- How to optimize queries by adding indexes
+- What stored procedures and functions are, and how to implement them in MySQL
+- What views are, and how to implement them in MySQL
+- What triggers are, and how to implement them in MySQL
+
+## Requirements
+
+- All files are executed on Ubuntu 20.04 LTS using MySQL 8.0
+- All files end with a new line
+- Each SQL query has a comment just before it
+- Each file starts with a comment describing the task
+- All SQL keywords are in uppercase (`SELECT`, `WHERE`…)
+
+## Usage
+
+```bash
+cat 0-uniq_users.sql | mysql -uroot -p holberton
+```
+
+## Tasks
+
+| # | Task | File | Description |
+|---|------|------|-------------|
+| 0 | We are all unique! | `0-uniq_users.sql` | Creates a `users` table with a unique, non-null `email` |
+
+## Author
+
+Thomas — [Corbel99](https://github.com/Corbel99)
