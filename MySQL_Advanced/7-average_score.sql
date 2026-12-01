@@ -2,7 +2,7 @@
 -- that computes and stores the average score of a student
 
 -- ComputeAverageScoreForUser(user_id)
-DELIMITER$$
+DELIMITER $$
 CREATE PROCEDURE ComputeAverageScoreForUser(IN user_id INT)
 BEGIN
     UPDATE users
