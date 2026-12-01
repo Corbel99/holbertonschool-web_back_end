@@ -40,6 +40,7 @@ cat 0-uniq_users.sql | mysql -uroot -p holberton
 | 8 | Optimize simple search | `8-index_my_names.sql` | Index on the first letter of `name` in `names` |
 | 9 | Optimize search and score | `9-index_name_score.sql` | Index on the first letter of `name` and `score` in `names` |
 | 10 | Safe divide | `10-div.sql` | Function `SafeDiv` that returns a / b, or 0 if b is 0 |
+| 11 | No table for a meeting | `11-need_meeting.sql` | View listing students with score < 80 and no recent meeting |
 
 
 
