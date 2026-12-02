@@ -14,8 +14,10 @@ def index_range(page: int, page_size: int) -> Tuple[int, int]:
     of the items to return for the given page and page size.
     Page numbers are 1-indexed, so the first page is page 1.
     """
-    pass
+    start = (page - 1) * page_size
+    end = start + page_size
 
+    return (start, end)
 
 class Server:
     """Server class to paginate a database of popular baby names.
@@ -42,7 +44,14 @@ class Server:
         Return the rows of the dataset that belong to the requested page.
         Return an empty list if the page is out of range.
         """
-        pass
+        assert isinstance(page, int)
+        assert isinstance(page_size, int)
+        assert page > 0
+        assert page_size > 0
+
+        start, end = index_range(page, page_size)
+
+        return self.dataset()[start:end]
 
     def get_hyper(self, page: int = 1, page_size: int = 10) -> Dict[str, Any]:
         """
@@ -50,4 +59,16 @@ class Server:
         its number, its data, the next and previous page numbers
         and the total number of pages.
         """
-        pass
+        data = self.get_page(page, page_size)
+        total_pages = math.ceil(len(self.dataset()) / page_size)
+        next_page = page + 1 if page < total_pages else None
+        prev_page = page - 1 if page > 1 else None
+
+        return {
+            "page_size": len(data),
+            "page": page,
+            "data": data,
+            "next_page": next_page,
+            "prev_page": prev_page,
+            "total_pages": total_pages,
+        }
