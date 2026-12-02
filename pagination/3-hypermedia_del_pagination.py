@@ -6,7 +6,7 @@ rows deleted between two requests do not make the user miss items.
 """
 import csv
 import math
-from typing import Any, Dict, List
+from typing import Dict, List
 
 
 class Server:
@@ -42,7 +42,7 @@ class Server:
         return self.__indexed_dataset
 
     def get_hyper_index(self, index: int = None,
-                        page_size: int = 10) -> Dict[str, Any]:
+                        page_size: int = 10) -> Dict:
         """
         Return a dictionary describing a page starting at the given index:
         the current index, the next index to query, the page size
