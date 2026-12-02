@@ -14,7 +14,10 @@ def index_range(page: int, page_size: int) -> Tuple[int, int]:
     of the items to return for the given page and page size.
     Page numbers are 1-indexed, so the first page is page 1.
     """
-    pass
+    start = (page - 1) * page_size
+    end = start + page_size
+
+    return (start, end)
 
 
 class Server:
@@ -42,4 +45,11 @@ class Server:
         Return the rows of the dataset that belong to the requested page.
         Return an empty list if the page is out of range.
         """
-        pass
+        assert isinstance(page, int)
+        assert isinstance(page_size, int)
+        assert page > 0
+        assert page_size > 0
+
+        start, end = index_range(page, page_size)
+
+        return self.dataset()[start:end]
