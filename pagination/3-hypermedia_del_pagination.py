@@ -48,4 +48,23 @@ class Server:
         the current index, the next index to query, the page size
         and the data, while staying correct after deletions.
         """
-        pass
+        if index is None:
+            index = 0
+
+        assert 0 <= index < len(self.indexed_dataset())
+
+        dataset = self.indexed_dataset()   # le dictionnaire
+        data = []                          # la page, vide au départ
+        current = index                    # le doigt qui avance clé par clé
+
+        last_key = max(dataset)
+        while len(data) < page_size and current <= last_key:
+            if current in dataset:
+                data.append(dataset[current])
+            current += 1
+        return {
+            "index": index,
+            "data": data,
+            "page_size": page_size,
+            "next_index": current,
+        }
