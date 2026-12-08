@@ -3,4 +3,4 @@ export default class ClassRoom {
     this._maxStudentsSize = maxStudentsSize;
   }
 }
-avec pour chacun une valeur différente pour l'attribut 
+
