@@ -7,7 +7,7 @@ export default function guardrail(mathFunction) {
   } catch (error) {
     queue.push(String(error));
   } finally {
-    console.log('Guadrail was processed');
+    queue.push('Guadrail was processed');
   }
   return queue;
 }
