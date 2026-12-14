@@ -1,4 +1,4 @@
-const express = require ('express');
+const express = require('express');
 const fs = require('fs');
 
 const database = process.argv[2];
@@ -9,7 +9,7 @@ async function countStudents(path) {
   try {
     content = await fs.promises.readFile(path, 'utf-8');
   } catch (error) {
-    throw new Error('Cannot load database');
+    throw new Error('Cannot load the database');
   }
 
   const lines = content.split('\n');
