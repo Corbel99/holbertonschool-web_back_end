@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-function countStudent(path) {
+function countStudents(path) {
   let content;
 
   try {
@@ -27,9 +27,9 @@ function countStudent(path) {
   }
 
   console.log(`Number of students: ${students.length}`);
-  for (const [field, firstname] of Object.entries(byField)) {
-    console.log(`Number of students in ${field}: ${firstname.length}. List: ${firstname.join(', ')}`);
+  for (const [field, firstnames] of Object.entries(byField)) {
+    console.log(`Number of students in ${field}: ${firstnames.length}. List: ${firstnames.join(', ')}`);
   }
 }
 
-module.exports = countStudent;
+module.exports = countStudents;
