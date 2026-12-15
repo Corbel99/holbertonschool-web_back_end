@@ -1,10 +1,10 @@
-import fr from 'fs';
+import fs from 'fs';
 
 async function readDatabase(filePath) {
   const content = await fs.promises.readFile(filePath, 'utf-8');
 
   const lines = content.split('\n');
-  const students = lines.slices(1).filter((line) => line.trim() !== '');
+  const students = lines.slice(1).filter((line) => line.trim() !== '');
 
   const byField = {};
   for (const line of students) {
