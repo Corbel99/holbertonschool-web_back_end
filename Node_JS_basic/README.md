@@ -1,6 +1,6 @@
 # NodeJS Basics
 
-Introduction to back-end JavaScript with Node.js.
+Introduction to back-end JavaScript with Node.js and Express.
 
 ## Learning objectives
 
@@ -20,7 +20,8 @@ Introduction to back-end JavaScript with Node.js.
 - All files end with a new line
 - Code uses the `.js` extension
 - Code is tested with `npm run test` and linted with ESLint
-- Functions/classes are exported with `module.exports = myFunction;`
+- Functions/classes are exported with `module.exports = myFunction;` (tasks 0 to 7)
+- Task 8 uses ES6 `import` / `export` through Babel
 
 ## Setup
 
@@ -30,17 +31,36 @@ npm install
 
 ## Tasks
 
-| # | Task | File |
-|---|------|------|
+| # | Task | File(s) |
+|---|------|---------|
 | 0 | Executing basic javascript with Node JS | `0-console.js` |
-| 1 | Using Process stdin | |
-| 2 | Reading a file synchronously with Node JS | |
-| 3 | Reading a file asynchronously with Node JS | |
-| 4 | Create a small HTTP server using Node's HTTP module | |
-| 5 | Create a more complex HTTP server using Node's HTTP module | |
-| 6 | Create a small HTTP server using Express | |
-| 7 | Create a more complex HTTP server using Express | |
-| 8 | Organize a complex HTTP server using Express | |
+| 1 | Using Process stdin | `1-stdin.js` |
+| 2 | Reading a file synchronously with Node JS | `2-read_file.js` |
+| 3 | Reading a file asynchronously with Node JS | `3-read_file_async.js` |
+| 4 | Create a small HTTP server using Node's HTTP module | `4-http.js` |
+| 5 | Create a more complex HTTP server using Node's HTTP module | `5-http.js` |
+| 6 | Create a small HTTP server using Express | `6-http_express.js` |
+| 7 | Create a more complex HTTP server using Express | `7-http_express.js` |
+| 8 | Organize a complex HTTP server using Express | `full_server/` |
+
+## Task 8 structure
+
+```
+full_server/
+├── server.js                       # Creates the Express app and listens on port 1245
+├── utils.js                        # readDatabase: reads the CSV file asynchronously
+├── routes/
+│   └── index.js                    # Links each route to its controller
+└── controllers/
+    ├── AppController.js            # GET /
+    └── StudentsController.js       # GET /students and GET /students/:major
+```
+
+Run the server:
+
+```bash
+npm run dev
+```
 
 ## Author
 
