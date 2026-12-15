@@ -2,7 +2,8 @@ import readDatabase from '../utils';
 
 class StudentsController {
   static getAllStudents(request, response) {
-    const database = process.argv[2];
+    const arg = process.argv[2];
+    const database = arg && arg.endsWith('.csv') ? arg : 'database.csv';
 
     readDatabase(database)
       .then((byField) => {
@@ -24,7 +25,8 @@ class StudentsController {
   }
 
   static getAllStudentsByMajor(request, response) {
-    const database = process.argv[2];
+    const arg = process.argv[2];
+    const database = arg && arg.endsWith('.csv') ? arg : 'database.csv';
     const { major } = request.params;
 
     if (major !== 'CS' && major !== 'SWE') {
